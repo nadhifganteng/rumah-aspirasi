@@ -9,14 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
+      --hijau-gelap: #0f3d1e;
       --hijau-utama: #1b5e20;
       --hijau-terang: #2e7d32;
-      --aksen-kuning: #f59e0b;
-      --latar: #f1f5f2;
-      --kartu: #ffffff;
-      --teks-gelap: #1f2937;
+      --hijau-muda: #e8f5e9;
+      --emas: #f59e0b;
+      --emas-muda: #fef3c7;
+      --teks: #111827;
       --teks-redup: #4b5563;
       --garis: #e5e7eb;
+      --putih: #ffffff;
     }
 
     * {
@@ -26,165 +28,365 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
-      background-color: var(--latar);
-      background-image:
-        radial-gradient(at 0% 0%, rgba(46, 125, 50, 0.12) 0px, transparent 50%),
-        radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.10) 0px, transparent 50%);
-      color: var(--teks-gelap);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(46, 125, 50, 0.22), transparent 40%),
+        radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.18), transparent 42%),
+        linear-gradient(180deg, #eef6f0 0%, #f8faf9 100%);
+      color: var(--teks);
       min-height: 100vh;
-      padding: 20px 14px 40px;
+      padding: 24px 14px 48px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
     }
 
-    .container {
+    .wrapper {
       width: 100%;
       max-width: 720px;
-      background: var(--kartu);
-      border-radius: 24px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Kartu Utama */
+    .card {
+      background: var(--putih);
+      border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 20px 40px -15px rgba(27, 94, 32, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow:
+        0 25px 50px -12px rgba(15, 61, 30, 0.18),
+        0 0 0 1px rgba(27, 94, 32, 0.06);
     }
 
-    /* Header Banner */
+    /* Header Hero */
     .hero {
-      background: linear-gradient(135deg, var(--hijau-utama) 0%, var(--hijau-terang) 100%);
-      color: #ffffff;
-      padding: 36px 24px 32px;
-      text-align: center;
       position: relative;
+      background: linear-gradient(135deg, var(--hijau-gelap) 0%, var(--hijau-utama) 55%, var(--hijau-terang) 100%);
+      color: var(--putih);
+      padding: 40px 28px 36px;
+      overflow: hidden;
     }
 
-    .badge {
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.35), transparent 70%);
+      top: -80px;
+      right: -60px;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.14), transparent 70%);
+      bottom: -70px;
+      left: -40px;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: #fde68a;
+    }
+
+    .status-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(8px);
       padding: 6px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.3px;
-      margin-bottom: 14px;
-      backdrop-filter: blur(4px);
     }
 
-    .dot {
+    .pulse-dot {
       width: 8px;
       height: 8px;
-      background-color: #fde047;
+      background: #4ade80;
       border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 0 8px #fde047;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
     }
 
     .hero h1 {
-      font-size: 28px;
+      font-size: 32px;
       font-weight: 800;
-      letter-spacing: -0.5px;
-      margin-bottom: 8px;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 1;
     }
 
     .hero p {
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 480px;
-      margin: 0 auto;
-      line-height: 1.5;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.6;
+      max-width: 520px;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Konten Utama */
-    .content {
-      padding: 24px 20px;
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 18px 24px 0;
     }
 
-    /* Kartu Ketentuan */
-    .info-card {
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-left: 5px solid var(--hijau-utama);
-      border-radius: 14px;
-      padding: 16px 18px;
-      margin-bottom: 20px;
+    .mini-card {
+      background: #f8faf9;
+      border: 1px solid #e7eee8;
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: center;
     }
 
-    .info-card h2 {
-      font-size: 14px;
-      font-weight: 700;
+    .mini-card .icon {
+      font-size: 18px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: 12px;
       color: var(--hijau-utama);
+      margin-bottom: 2px;
+    }
+
+    .mini-card span {
+      font-size: 11px;
+      color: var(--teks-redup);
+    }
+
+    /* Body Form */
+    .content {
+      padding: 24px;
+    }
+
+    .notice {
+      background: var(--emas-muda);
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-size: 12.5px;
+      color: #92400e;
+      line-height: 1.5;
+      margin-bottom: 22px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--teks);
       margin-bottom: 8px;
+    }
+
+    label.field-label span.opt {
+      font-weight: 500;
+      color: #6b7280;
+      font-size: 11.5px;
+    }
+
+    /* Pilihan Kategori Pill */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .cat-option input {
+      display: none;
+    }
+
+    .cat-option label {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--garis);
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teks-redup);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: #fff;
     }
 
-    .info-card ul {
-      list-style: none;
-      font-size: 13px;
-      color: var(--teks-redup);
+    .cat-option input:checked + label {
+      border-color: var(--hijau-utama);
+      background: var(--hijau-muda);
+      color: var(--hijau-gelap);
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.12);
+    }
+
+    .input-control,
+    textarea.input-control {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--teks);
+      background: #f9fafb;
+      border: 1.5px solid var(--garis);
+      border-radius: 14px;
+      padding: 13px 15px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .input-control:focus,
+    textarea.input-control:focus {
+      background: #fff;
+      border-color: var(--hijau-terang);
+      box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.12);
+    }
+
+    textarea.input-control {
+      min-height: 120px;
+      resize: vertical;
       line-height: 1.6;
     }
 
-    .info-card li {
-      position: relative;
-      padding-left: 18px;
-      margin-bottom: 4px;
-    }
-
-    .info-card li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      color: var(--hijau-terang);
-      font-weight: 700;
-    }
-
-    /* Pembungkus Google Form */
-    .form-wrapper {
-      background: #ffffff;
-      border: 1px solid var(--garis);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
-    }
-
-    .form-header {
-      background: #f9fafb;
-      border-bottom: 1px solid var(--garis);
-      padding: 12px 16px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--teks-gelap);
+    .char-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: #6b7280;
     }
 
-    .form-header span {
-      font-size: 11px;
-      color: var(--hijau-terang);
-      background: #dcfce7;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    iframe {
-      display: block;
+    .submit-btn {
       width: 100%;
-      height: 750px;
-      border: 0;
+      border: none;
+      border-radius: 16px;
+      padding: 15px 20px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--putih);
+      background: linear-gradient(135deg, var(--hijau-utama) 0%, var(--hijau-terang) 100%);
+      box-shadow: 0 12px 24px -8px rgba(27, 94, 32, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 28px -8px rgba(27, 94, 32, 0.55);
+    }
+
+    .submit-btn:active {
+      transform: translateY(0);
+    }
+
+    /* Pesan Sukses */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .success-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--hijau-muda);
+      color: var(--hijau-utama);
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .success-box h3 {
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: var(--hijau-gelap);
+    }
+
+    .success-box p {
+      font-size: 13.5px;
+      color: var(--teks-redup);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .reset-btn {
+      background: var(--hijau-muda);
+      color: var(--hijau-utama);
+      border: none;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Footer */
     .footer {
       text-align: center;
-      padding: 18px 20px 24px;
-      border-top: 1px solid var(--garis);
-      background: #fafafa;
+      padding: 18px 24px 24px;
+      border-top: 1px solid #eef2ef;
+      background: #fafcfa;
       font-size: 12px;
       color: #6b7280;
     }
@@ -193,62 +395,99 @@
       color: var(--hijau-utama);
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 560px) {
       .hero {
-        padding: 28px 18px 24px;
+        padding: 32px 20px 28px;
       }
       .hero h1 {
-        font-size: 24px;
+        font-size: 26px;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+        padding: 16px 16px 0;
       }
       .content {
-        padding: 18px 14px;
+        padding: 20px 16px;
+      }
+      .category-grid {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <!-- Header -->
-    <div class="hero">
-      <div class="badge">
-        <span class="dot"></span> Dibuka 1 Bulan Sekali (24 Jam)
-      </div>
-      <h1>Rumah Aspirasi IPM</h1>
-      <p>Ruang aman untuk menyampaikan kritik, saran, dan ide membangun demi sekolah kita yang lebih baik.</p>
-    </div>
-
-    <!-- Konten -->
-    <div class="content">
-      <div class="info-card">
-        <h2>📌 Ketentuan Pengiriman Aspirasi</h2>
-        <ul>
-          <li>Gunakan bahasa yang sopan, jelas, dan membangun.</li>
-          <li>Fokus pada solusi untuk kebaikan bersama di lingkungan sekolah.</li>
-          <li>Seluruh aspirasi yang masuk akan direkap dan ditindaklanjuti oleh pengurus IPM.</li>
-        </ul>
-      </div>
-
-      <div class="form-wrapper">
-        <div class="form-header">
-          <div>Formulir Aspirasi Siswa</div>
-          <span>Resmi IPM</span>
+  <div class="wrapper">
+    <div class="card">
+      <!-- Header -->
+      <div class="hero">
+        <div class="hero-top">
+          <div class="brand-tag">Ikatan Pelajar Muhammadiyah</div>
+          <div class="status-pill">
+            <span class="pulse-dot"></span> Buka 1 Bulan Sekali
+          </div>
         </div>
-        <iframe
-          src="https://docs.google.com/forms/d/e/1FAIpQLSf19wfWjX_v9yQmMtK_rP0-XupEwq9weGM2FxaTF_uF0UfWQg/viewform?embedded=true"
-          marginheight="0"
-          marginwidth="0"
-        >
-          Memuat formulir...
-        </iframe>
+        <h1>Rumah Aspirasi IPM</h1>
+        <p>Punya kritik, saran, atau ide keren untuk sekolah? Sampaikan dengan sopan dan membangun—setiap suara kamu berarti untuk perubahan bersama.</p>
       </div>
-    </div>
 
-    <!-- Footer -->
-    <div class="footer">
-      Dikelola oleh <strong>Ikatan Pelajar Muhammadiyah (IPM)</strong> &bull; Rumah Aspirasi
-    </div>
-  </div>
+      <!-- Ringkasan Fitur -->
+      <div class="info-grid">
+        <div class="mini-card">
+          <span class="icon">🔒</span>
+          <strong>Privasi Terjaga</strong>
+          <span>Boleh kirim secara anonim</span>
+        </div>
+        <div class="mini-card">
+          <span class="icon">⏱️</span>
+          <strong>Akses 24 Jam</strong>
+          <span>Dibuka setiap jadwal resmi</span>
+        </div>
+        <div class="mini-card">
+          <span class="icon">🤝</span>
+          <strong>Ditindaklanjuti</strong>
+          <span>Direkap langsung oleh IPM</span>
+        </div>
+      </div>
 
-</body>
-</html>
+      <!-- Konten Form -->
+      <div class="content">
+        <div class="notice">
+          <div>💡</div>
+          <div><strong>Tips penyampaian:</strong> Fokus pada permasalahan dan solusi yang konstruktif, hindari kata-kata kasar atau menyinggung pribadi.</div>
+        </div>
+
+        <form id="aspirasiForm" action="https://formspree.io/f/KODE_FORMSPREE_KAMU" method="POST">
+          <!-- Kategori -->
+          <div class="form-group">
+            <label class="field-label">Pilih Kategori Aspirasi</label>
+            <div class="category-grid">
+              <div class="cat-option">
+                <input type="radio" id="cat1" name="kategori" value="Kritik & Saran Sekolah" checked>
+                <label for="cat1">🏫 Sekolah & Fasilitas</label>
+              </div>
+              <div class="cat-option">
+                <input type="radio" id="cat2" name="kategori" value="Kritik & Saran ke Guru">
+                <label for="cat2">👨‍🏫 Guru & Pembelajaran</label>
+              </div>
+              <div class="cat-option">
+                <input type="radio" id="cat3" name="kategori" value="Kegiatan IPM / Ekskul">
+                <label for="cat3">🎯 Kegiatan & Ekskul</label>
+              </div>
+              <div class="cat-option">
+                <input type="radio" id="cat4" name="kategori" value="Ide & Lainnya">
+                <label for="cat4">✨ Ide & Lainnya</label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nama / Kelas Opsional -->
+          <div class="form-group">
+            <label class="field-label" for="identitas">Nama / Kelas <span class="opt">(Opsional, boleh dikosongkan)</span></label>
+            <input class="input-control" type="text" id="identitas" name="identitas" placeholder="Contoh: Siswa Kelas XI / Anonim">
+          </div>
+
+          <!-- Isi Aspirasi -->
+          <div class="form-group">
+            <label class="field-label" for="pesan">Kritik, Saran, atau Aspirasi Kamu</label>
+            <textarea class="input-control" id="pesan
