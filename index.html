@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rumah Aspirasi </title>
+  <title>Rumah Aspirasi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -87,7 +87,6 @@
       padding: 24px;
     }
 
-    /* Tahap 1: Pilihan Kritik / Saran */
     .step-label {
       font-size: 13px;
       font-weight: 700;
@@ -152,7 +151,6 @@
       line-height: 1.45;
     }
 
-    /* Tahap 2: Papan Pengisian */
     .board {
       display: none;
       background: #f8faf9;
@@ -294,12 +292,11 @@
     <div class="card">
       <div class="hero">
         <div class="brand-tag">Ikatan Pelajar Muhammadiyah</div>
-        <h1>Rumah Aspirasi </h1>
+        <h1>Rumah Aspirasi</h1>
         <p>Pilih dulu jenis aspirasi yang ingin kamu sampaikan, lalu isi pada papan yang terbuka.</p>
       </div>
 
       <div class="content">
-        <!-- Tahap 1: Memilih Kritik atau Saran -->
         <div id="stepSelect">
           <div class="step-label">Langkah 1 — Pilih salah satu:</div>
           <div class="choice-grid">
@@ -317,7 +314,6 @@
           </div>
         </div>
 
-        <!-- Tahap 2: Papan Pengisian Sesuai Pilihan -->
         <div class="board" id="boardPanel">
           <div class="board-top">
             <div class="board-title" id="boardTitle">Papan Aspirasi</div>
@@ -345,15 +341,13 @@
       </div>
 
       <div class="footer">
-        Rumah Aspirasi  &bull; GitHub Pages
+        Rumah Aspirasi &bull; GitHub Pages
       </div>
     </div>
   </div>
 
   <script>
-    // GANTI nilai di bawah ini dengan Endpoint URL dari akun Formspree kamu
-    // Contoh: const FORMSPREE_ENDPOINT = 'https://formspree.io/f/abcdwxyz';
-    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/GANTI_DENGAN_KODE_KAMU';
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mvkrvoqb';
 
     const stepSelect = document.getElementById('stepSelect');
     const boardPanel = document.getElementById('boardPanel');
@@ -397,7 +391,7 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 
-      if (FORMSPREE_ENDPOINT.includes('GANTI_DENGAN_KODE_KAMU')) {
+      if (FORMSPREE_ENDPOINT.includes('GANTI_DENGAN_KODE_KAMU') || FORMSPREE_ENDPOINT.includes('KODE_ASLI_KAMU')) {
         statusMsg.className = 'status-msg error';
         statusMsg.textContent = 'URL Formspree belum diganti pada kode index.html. Pasang dulu Endpoint URL dari akun Formspree kamu.';
         statusMsg.style.display = 'block';
@@ -415,16 +409,18 @@
           headers: { 'Accept': 'application/json' }
         });
 
+        const data = await res.json().catch(() => ({}));
+
         if (res.ok) {
+          const jenisAktif = boardTitle.textContent.includes('Kritik') ? 'Kritik' : 'Saran';
           form.reset();
-          form.reset();
-          jenisInput.value = boardTitle.textContent.includes('Kritik') ? 'Kritik' : 'Saran';
+          jenisInput.value = jenisAktif;
           statusMsg.className = 'status-msg';
           statusMsg.textContent = 'Terkirim! Aspirasi kamu sudah masuk ke Formspree.';
           statusMsg.style.display = 'block';
         } else {
           statusMsg.className = 'status-msg error';
-          statusMsg.textContent = 'Gagal mengirim. Cek kembali apakah Endpoint URL Formspree sudah benar dan aktif.';
+          statusMsg.textContent = data.error || 'Gagal mengirim. Cek kembali apakah Endpoint URL Formspree sudah benar dan aktif.';
           statusMsg.style.display = 'block';
         }
       } catch (err) {
