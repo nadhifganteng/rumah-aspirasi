@@ -4,132 +4,251 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rumah Aspirasi IPM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    
     :root {
-      --warna-latar: #f4f6f9;      l
-      --warna-utama: #1b5e20;      
-      --warna-kartu: #ffffff;     
-      --warna-teks: #333333;      
+      --hijau-utama: #1b5e20;
+      --hijau-terang: #2e7d32;
+      --aksen-kuning: #f59e0b;
+      --latar: #f1f5f2;
+      --kartu: #ffffff;
+      --teks-gelap: #1f2937;
+      --teks-redup: #4b5563;
+      --garis: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      font-family: 'Segoe UI', Arial, sans-serif;
-      background-color: var(--warna-latar);
-      color: var(--warna-teks);
-      margin: 0;
-      padding: 20px;
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
+      background-color: var(--latar);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(46, 125, 50, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.10) 0px, transparent 50%);
+      color: var(--teks-gelap);
+      min-height: 100vh;
+      padding: 20px 14px 40px;
       display: flex;
       justify-content: center;
+      align-items: flex-start;
     }
 
     .container {
-      background-color: var(--warna-kartu);
-      max-width: 600px;
       width: 100%;
-      padding: 25px;
-      border-radius: 15px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 720px;
+      background: var(--kartu);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px -15px rgba(27, 94, 32, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
 
-    h1 {
-      color: var(--warna-utama);
+    /* Header Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--hijau-utama) 0%, var(--hijau-terang) 100%);
+      color: #ffffff;
+      padding: 36px 24px 32px;
       text-align: center;
-      margin-bottom: 10px;
+      position: relative;
     }
 
-    .pernyataan {
-      background-color: #e8f5e9;
-      border-left: 4px solid var(--warna-utama);
-      padding: 15px;
-      border-radius: 6px;
-      margin-bottom: 20px;
-      font-size: 14px;
-      line-height: 1.6;
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 14px;
+      backdrop-filter: blur(4px);
     }
 
-    .jadwal {
-      text-align: center;
-      font-size: 13px;
-      font-weight: bold;
-      color: #d32f2f;
-      margin-bottom: 20px;
+    .dot {
+      width: 8px;
+      height: 8px;
+      background-color: #fde047;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px #fde047;
     }
 
-    label {
-      font-weight: bold;
-      display: block;
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
       margin-bottom: 8px;
     }
 
-    select, textarea, input {
+    .hero p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 480px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+
+    /* Konten Utama */
+    .content {
+      padding: 24px 20px;
+    }
+
+    /* Kartu Ketentuan */
+    .info-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 5px solid var(--hijau-utama);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .info-card h2 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--hijau-utama);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .info-card ul {
+      list-style: none;
+      font-size: 13px;
+      color: var(--teks-redup);
+      line-height: 1.6;
+    }
+
+    .info-card li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 4px;
+    }
+
+    .info-card li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--hijau-terang);
+      font-weight: 700;
+    }
+
+    /* Pembungkus Google Form */
+    .form-wrapper {
+      background: #ffffff;
+      border: 1px solid var(--garis);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .form-header {
+      background: #f9fafb;
+      border-bottom: 1px solid var(--garis);
+      padding: 12px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--teks-gelap);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .form-header span {
+      font-size: 11px;
+      color: var(--hijau-terang);
+      background: #dcfce7;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    iframe {
+      display: block;
       width: 100%;
-      padding: 10px;
-      margin-bottom: 15px;
-      border: 1px solid #ccc;
-      border-radius: 8px;
-      font-family: inherit;
-      box-sizing: border-box;
+      height: 750px;
+      border: 0;
     }
 
-    textarea {
-      height: 130px;
-      resize: vertical;
-    }
-
-    button {
-      width: 100%;
-      background-color: var(--warna-utama);
-      color: white;
-      border: none;
-      padding: 12px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    button:hover {
-      opacity: 0.9;
-    }
-
+    /* Footer */
     .footer {
       text-align: center;
+      padding: 18px 20px 24px;
+      border-top: 1px solid var(--garis);
+      background: #fafafa;
       font-size: 12px;
-      color: #777;
-      margin-top: 20px;
+      color: #6b7280;
+    }
+
+    .footer strong {
+      color: var(--hijau-utama);
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 28px 18px 24px;
+      }
+      .hero h1 {
+        font-size: 24px;
+      }
+      .content {
+        padding: 18px 14px;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h1>Rumah Aspirasi IPM</h1>
-    <div class="jadwal">Dibuka 1 Bulan Sekali Selama 24 Jam</div>
-
-    <!-- BAGIAN PERNYATAAN (EDIT TEKS DI SINI) -->
-    <div class="pernyataan">
-      <strong>Pernyataan & Ketentuan:</strong><br>
-      Sampaikan kritik dan saran yang membangun demi kemajuan sekolah dan kenyamanan belajar bersama. Identitas pengirim dijaga kerahasiaannya. Gunakan bahasa yang sopan dan hindari ujaran kebencian.
+    <!-- Header -->
+    <div class="hero">
+      <div class="badge">
+        <span class="dot"></span> Dibuka 1 Bulan Sekali (24 Jam)
+      </div>
+      <h1>Rumah Aspirasi IPM</h1>
+      <p>Ruang aman untuk menyampaikan kritik, saran, dan ide membangun demi sekolah kita yang lebih baik.</p>
     </div>
 
-    <iframe
-  src="https://docs.google.com/forms/d/e/1FAIpQLSf19wfWjX_v9yQmMtK_rP0-XupEwq9weGM2FxaTF_uF0UfWQg/viewform?embedded=true"
-  width="100%"
-  height="720"
-  frameborder="0"
-  marginheight="0"
-  marginwidth="0"
-  style="border: 0; border-radius: 12px; background: #ffffff;"
->
-  Memuat formulir...
-</iframe>
-     
-      
+    <!-- Konten -->
+    <div class="content">
+      <div class="info-card">
+        <h2>📌 Ketentuan Pengiriman Aspirasi</h2>
+        <ul>
+          <li>Gunakan bahasa yang sopan, jelas, dan membangun.</li>
+          <li>Fokus pada solusi untuk kebaikan bersama di lingkungan sekolah.</li>
+          <li>Seluruh aspirasi yang masuk akan direkap dan ditindaklanjuti oleh pengurus IPM.</li>
+        </ul>
+      </div>
 
+      <div class="form-wrapper">
+        <div class="form-header">
+          <div>Formulir Aspirasi Siswa</div>
+          <span>Resmi IPM</span>
+        </div>
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLSf19wfWjX_v9yQmMtK_rP0-XupEwq9weGM2FxaTF_uF0UfWQg/viewform?embedded=true"
+          marginheight="0"
+          marginwidth="0"
+        >
+          Memuat formulir...
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Footer -->
     <div class="footer">
-      Dikelola oleh Bidang Perkaderan IPM
+      Dikelola oleh <strong>Ikatan Pelajar Muhammadiyah (IPM)</strong> &bull; Rumah Aspirasi
     </div>
   </div>
 
 </body>
+</html>
