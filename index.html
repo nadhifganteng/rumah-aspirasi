@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rumah Aspirasi</title>
+  <title>Rumah Aspirasi - SMA Muhammadiyah 1</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,9 +16,10 @@
       --kertas: #f6f1e4;
       --kuning: #facc15;
       --kuning-muda: #fef08a;
+      --hijau-soft: #dcfce7;
+      --hijau-gelap: #166534;
       --teks: #0f2942;
       --teks-redup: #47627c;
-      --garis: #cbd5e1;
       --putih: #ffffff;
     }
 
@@ -61,19 +62,37 @@
       box-shadow:
         10px 10px 0 var(--biru-gelap),
         0 24px 48px rgba(15, 41, 66, 0.35);
+      animation: cardEnter 0.5s ease-out;
     }
 
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section with Custom Illustration */
     .hero {
       position: relative;
-      background: linear-gradient(135deg, var(--biru-gelap) 0%, var(--biru-loker) 55%, var(--biru-utama) 100%);
+      background: linear-gradient(145deg, #0d2238 0%, #1c477a 52%, #2963a0 100%);
       color: var(--putih);
-      padding: 36px 26px 32px;
+      padding: 28px 26px 30px;
       border-bottom: 3px solid var(--biru-gelap);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      flex: 1;
     }
 
     .brand-tag {
       display: inline-block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.7px;
       text-transform: uppercase;
@@ -83,40 +102,97 @@
       border-radius: 999px;
       border: 2px solid var(--biru-gelap);
       box-shadow: 3px 3px 0 var(--biru-gelap);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
       font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 700;
       letter-spacing: 0.2px;
       color: var(--putih);
       text-shadow: 3px 3px 0 var(--biru-gelap);
       margin-bottom: 8px;
+      line-height: 1.1;
     }
 
     .hero p {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--biru-muda);
       line-height: 1.55;
+      max-width: 340px;
     }
 
+    .hero-art {
+      position: relative;
+      z-index: 2;
+      width: 200px;
+      height: 185px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+    }
+
+    .lantern-glow {
+      animation: pulseGlow 2.8s ease-in-out infinite alternate;
+    }
+
+    .sparkle {
+      animation: twinkle 2.2s ease-in-out infinite alternate;
+    }
+
+    .sparkle.d2 {
+      animation-delay: 0.7s;
+    }
+
+    .sparkle.d3 {
+      animation-delay: 1.3s;
+    }
+
+    @keyframes pulseGlow {
+      from { opacity: 0.65; transform: scale(0.96); transform-origin: center; }
+      to { opacity: 1; transform: scale(1.06); transform-origin: center; }
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.3; transform: scale(0.8); transform-origin: center; }
+      to { opacity: 1; transform: scale(1.2); transform-origin: center; }
+    }
+
+    /* Main Content */
     .content {
-      padding: 24px;
+      padding: 26px 24px 28px;
     }
 
     .step-label {
       font-size: 13px;
       font-weight: 800;
       color: var(--biru-gelap);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--kuning);
+      border: 2px solid var(--biru-gelap);
+      font-size: 12px;
+      font-weight: 800;
     }
 
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .choice-btn {
@@ -124,21 +200,28 @@
       background: var(--putih);
       border: 2.5px solid var(--biru-gelap);
       border-radius: 20px;
-      padding: 20px 18px;
+      padding: 22px 18px;
       cursor: pointer;
       transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
       box-shadow: 5px 5px 0 var(--biru-gelap);
       font-family: inherit;
+      position: relative;
+      overflow: hidden;
     }
 
     .choice-btn:hover {
       background: var(--biru-muda);
-      transform: translate(-2px, -2px);
-      box-shadow: 7px 7px 0 var(--biru-gelap);
+      transform: translate(-3px, -3px);
+      box-shadow: 8px 8px 0 var(--biru-gelap);
     }
 
     .choice-btn.saran-btn:hover {
       background: var(--kuning-muda);
+    }
+
+    .choice-btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 3px 3px 0 var(--biru-gelap);
     }
 
     .choice-badge {
@@ -160,7 +243,7 @@
 
     .choice-btn h2 {
       font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 700;
       color: var(--biru-gelap);
       margin-bottom: 6px;
@@ -169,20 +252,27 @@
     .choice-btn p {
       font-size: 12.5px;
       color: var(--teks-redup);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
+    /* Form Board */
     .board {
       display: none;
       background: var(--putih);
       border: 2.5px dashed var(--biru-loker);
       border-radius: 22px;
-      padding: 20px;
+      padding: 22px;
       box-shadow: 5px 5px 0 rgba(15, 41, 66, 0.14);
+      animation: fadeSlide 0.28s ease-out;
     }
 
     .board.active {
       display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .board-top {
@@ -198,7 +288,7 @@
 
     .board-title {
       font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      font-size: 20px;
+      font-size: 21px;
       font-weight: 700;
       color: var(--biru-gelap);
     }
@@ -210,18 +300,29 @@
       font-family: inherit;
       font-size: 12px;
       font-weight: 800;
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 10px;
       box-shadow: 2px 2px 0 var(--biru-gelap);
       cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
     }
 
     .change-btn:hover {
       background: var(--kuning);
+      transform: translate(-1px, -1px);
     }
 
     .form-group {
       margin-bottom: 16px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
     }
 
     label.field-label {
@@ -229,7 +330,23 @@
       font-size: 13px;
       font-weight: 800;
       color: var(--biru-gelap);
-      margin-bottom: 7px;
+    }
+
+    .anon-btn {
+      background: var(--biru-muda);
+      border: 1.5px solid var(--biru-gelap);
+      color: var(--biru-gelap);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .anon-btn:hover {
+      background: #bfdbfe;
     }
 
     .input-control,
@@ -243,6 +360,7 @@
       border-radius: 14px;
       padding: 12px 14px;
       outline: none;
+      transition: box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .input-control:focus,
@@ -252,9 +370,17 @@
     }
 
     textarea.input-control {
-      min-height: 130px;
+      min-height: 135px;
       resize: vertical;
       line-height: 1.55;
+    }
+
+    .char-counter {
+      text-align: right;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--teks-redup);
+      margin-top: 5px;
     }
 
     .submit-btn {
@@ -285,14 +411,15 @@
     .status-msg {
       display: none;
       margin-top: 16px;
-      padding: 16px;
+      padding: 15px 16px;
       border-radius: 16px;
-      background: var(--biru-muda);
-      border: 2px solid var(--biru-gelap);
-      color: var(--biru-gelap);
+      background: var(--hijau-soft);
+      border: 2px solid var(--hijau-gelap);
+      color: var(--hijau-gelap);
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       line-height: 1.5;
+      animation: fadeSlide 0.25s ease-out;
     }
 
     .status-msg.error {
@@ -303,20 +430,32 @@
 
     .footer {
       text-align: center;
-      padding: 16px 20px 22px;
+      padding: 16px 20px 20px;
       border-top: 2px solid rgba(15, 41, 66, 0.14);
       font-size: 12px;
       font-weight: 700;
       color: var(--biru-gelap);
-      background: rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.58);
     }
 
-    @media (max-width: 540px) {
+    @media (max-width: 600px) {
+      .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 24px 20px 26px;
+      }
+      .hero p {
+        max-width: 100%;
+      }
+      .hero-art {
+        width: 165px;
+        height: 150px;
+      }
       .choice-grid {
         grid-template-columns: 1fr;
       }
       .hero h1 {
-        font-size: 28px;
+        font-size: 30px;
       }
       .card {
         box-shadow: 6px 6px 0 var(--biru-gelap);
@@ -328,14 +467,87 @@
   <div class="wrapper">
     <div class="card">
       <div class="hero">
-        <div class="brand-tag">Ikatan Pelajar Muhammadiyah</div>
-        <h1>Rumah Aspirasi</h1>
-        <p>Pilih dulu jenis aspirasi yang ingin kamu sampaikan, lalu isi pada papan yang terbuka.</p>
+        <div class="hero-text">
+          <div class="brand-tag">Ikatan Pelajar Muhammadiyah</div>
+          <h1>Rumah Aspirasi</h1>
+          <p>Suaramu adalah cahaya perubahan. Pilih jenis aspirasi yang ingin kamu sampaikan, lalu isi pada papan yang terbuka.</p>
+        </div>
+
+        <!-- Custom SVG Illustration inspired by the uploaded image -->
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 220 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="glowBg" cx="50%" cy="48%" r="48%">
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
+                <stop offset="45%" stop-color="#facc15" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lanternGlass" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fffbeb"/>
+                <stop offset="60%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#f59e0b"/>
+              </linearGradient>
+              <linearGradient id="handGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="100%" stop-color="#eab308"/>
+              </linearGradient>
+              <path id="topArc" d="M 38 96 A 72 72 0 0 1 182 96"/>
+            </defs>
+
+            <!-- Emblem Shield Background -->
+            <circle cx="110" cy="96" r="78" fill="#1e4e8c" fill-opacity="0.45" stroke="#86efac" stroke-width="2" stroke-opacity="0.45"/>
+            <circle cx="110" cy="96" r="64" fill="#0f2942" fill-opacity="0.35" stroke="#fef08a" stroke-width="1.5" stroke-opacity="0.35"/>
+
+            <!-- Curved Text SMA MUHAMMADIYAH 1 -->
+            <text fill="#fef08a" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.6" opacity="0.92">
+              <textPath href="#topArc" startOffset="50%" text-anchor="middle">SMA MUHAMMADIYAH 1</textPath>
+            </text>
+
+            <!-- Warm Golden Glow -->
+            <circle class="lantern-glow" cx="110" cy="96" r="56" fill="url(#glowBg)"/>
+
+            <!-- Small House Silhouette -->
+            <rect x="74" y="54" width="12" height="22" rx="2" fill="#93c5fd" stroke="#0f2942" stroke-width="2"/>
+            <polygon points="110,48 64,84 156,84" fill="#334155" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/>
+            <rect x="72" y="84" width="76" height="52" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.2"/>
+
+            <!-- Lantern inside the House -->
+            <circle cx="110" cy="70" r="4" fill="none" stroke="#0f2942" stroke-width="2"/>
+            <path d="M90 86 L130 86 L124 76 L96 76 Z" fill="#64748b" stroke="#0f2942" stroke-width="2"/>
+            <polygon points="94,86 126,86 121,124 99,124" fill="url(#lanternGlass)" stroke="#0f2942" stroke-width="2.2"/>
+            <line x1="104" y1="86" x2="105" y2="124" stroke="#0f2942" stroke-width="1.5" opacity="0.6"/>
+            <line x1="116" y1="86" x2="115" y2="124" stroke="#0f2942" stroke-width="1.5" opacity="0.6"/>
+            <rect x="94" y="124" width="32" height="7" rx="2" fill="#475569" stroke="#0f2942" stroke-width="2"/>
+
+            <!-- Green Leaves -->
+            <g fill="#84cc16" stroke="#14532d" stroke-width="1.2">
+              <ellipse cx="72" cy="130" rx="10" ry="5" transform="rotate(-35 72 130)"/>
+              <ellipse cx="84" cy="134" rx="9" ry="4.5" transform="rotate(-15 84 134)"/>
+              <ellipse cx="64" cy="120" rx="8" ry="4" transform="rotate(-60 64 120)"/>
+              <ellipse cx="148" cy="130" rx="10" ry="5" transform="rotate(35 148 130)"/>
+              <ellipse cx="136" cy="134" rx="9" ry="4.5" transform="rotate(15 136 134)"/>
+              <ellipse cx="156" cy="120" rx="8" ry="4" transform="rotate(60 156 120)"/>
+            </g>
+
+            <!-- Golden Sparkles -->
+            <path class="sparkle" d="M58 84 L60 90 L66 92 L60 94 L58 100 L56 94 L50 92 L56 90 Z" fill="#fef08a"/>
+            <path class="sparkle d2" d="M164 78 L166 84 L172 86 L166 88 L164 94 L162 88 L156 86 L162 84 Z" fill="#fef08a"/>
+            <path class="sparkle d3" d="M46 134 L47.5 138 L51.5 139.5 L47.5 141 L46 145 L44.5 141 L40.5 139.5 L44.5 138 Z" fill="#fde047"/>
+
+            <!-- Supporting Hand & Sleeve -->
+            <path d="M24 124 C42 128, 60 134, 82 136 L142 136 C158 136, 174 142, 188 154 L178 184 L112 172 C82 168, 56 154, 30 136 Z" fill="#fcd34d" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M68 142 C82 146, 102 146, 118 142" fill="none" stroke="#92400e" stroke-width="1.5" opacity="0.5"/>
+            <polygon points="168,144 218,162 218,200 152,200" fill="#450a0a" stroke="#0f2942" stroke-width="2.2"/>
+          </svg>
+        </div>
       </div>
 
       <div class="content">
         <div id="stepSelect">
-          <div class="step-label">Langkah 1 — Pilih salah satu:</div>
+          <div class="step-label">
+            <span class="step-dot">1</span>
+            Pilih salah satu jenis aspirasi:
+          </div>
           <div class="choice-grid">
             <button type="button" class="choice-btn" id="pickKritik">
               <span class="choice-badge">Evaluasi</span>
@@ -344,7 +556,7 @@
             </button>
 
             <button type="button" class="choice-btn saran-btn" id="pickSaran">
-              <span class="choice-badge">Solusi & Ide</span>
+              <span class="choice-badge">Solusi &amp; Ide</span>
               <h2>Saran</h2>
               <p>Bagikan usulan, ide kegiatan, atau masukan membangun untuk kemajuan bersama.</p>
             </button>
@@ -354,20 +566,24 @@
         <div class="board" id="boardPanel">
           <div class="board-top">
             <div class="board-title" id="boardTitle">Papan Aspirasi</div>
-            <button type="button" class="change-btn" id="changeChoiceBtn">Ganti Pilihan</button>
+            <button type="button" class="change-btn" id="changeChoiceBtn">&#8592; Ganti Pilihan</button>
           </div>
 
           <form id="aspirasiForm">
             <input type="hidden" id="jenisInput" name="jenis_aspirasi" value="">
 
             <div class="form-group">
-              <label class="field-label" for="identitasInput">Nama / Kelas (Opsional)</label>
+              <div class="label-row">
+                <label class="field-label" for="identitasInput">Nama / Kelas (Opsional)</label>
+                <button type="button" class="anon-btn" id="anonBtn">Isi sebagai Anonim</button>
+              </div>
               <input class="input-control" type="text" id="identitasInput" name="nama_kelas" placeholder="Contoh: XI IPA 2 atau Anonim">
             </div>
 
             <div class="form-group">
               <label class="field-label" id="isiLabel" for="isiInput">Isi Aspirasi</label>
-              <textarea class="input-control" id="isiInput" name="isi_aspirasi" required placeholder=""></textarea>
+              <textarea class="input-control" id="isiInput" name="isi_aspirasi" maxlength="1000" required placeholder=""></textarea>
+              <div class="char-counter" id="charCounter">0 / 1000 karakter</div>
             </div>
 
             <button type="submit" class="submit-btn" id="submitBtn">Kirim Aspirasi</button>
@@ -378,7 +594,7 @@
       </div>
 
       <div class="footer">
-        Rumah Aspirasi &bull; GitHub Pages
+        Rumah Aspirasi &bull; Ikatan Pelajar Muhammadiyah &bull; SMA Muhammadiyah 1
       </div>
     </div>
   </div>
@@ -390,11 +606,18 @@
     const boardPanel = document.getElementById('boardPanel');
     const boardTitle = document.getElementById('boardTitle');
     const jenisInput = document.getElementById('jenisInput');
+    const identitasInput = document.getElementById('identitasInput');
+    const anonBtn = document.getElementById('anonBtn');
     const isiLabel = document.getElementById('isiLabel');
     const isiInput = document.getElementById('isiInput');
+    const charCounter = document.getElementById('charCounter');
     const form = document.getElementById('aspirasiForm');
     const submitBtn = document.getElementById('submitBtn');
     const statusMsg = document.getElementById('statusMsg');
+
+    function updateCounter() {
+      charCounter.textContent = `${isiInput.value.length} / 1000 karakter`;
+    }
 
     function bukaPapan(jenis) {
       jenisInput.value = jenis;
@@ -414,6 +637,7 @@
       stepSelect.style.display = 'none';
       boardPanel.classList.add('active');
       isiInput.focus();
+      updateCounter();
     }
 
     document.getElementById('pickKritik').addEventListener('click', () => bukaPapan('Kritik'));
@@ -424,6 +648,13 @@
       stepSelect.style.display = 'block';
       statusMsg.style.display = 'none';
     });
+
+    anonBtn.addEventListener('click', () => {
+      identitasInput.value = 'Anonim';
+      isiInput.focus();
+    });
+
+    isiInput.addEventListener('input', updateCounter);
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -449,11 +680,12 @@
         const data = await res.json().catch(() => ({}));
 
         if (res.ok) {
-          const jenisAktif = boardTitle.textContent.includes('Kritik') ? 'Kritik' : 'Saran';
+          const jenisAktif = jenisInput.value || 'Aspirasi';
           form.reset();
           jenisInput.value = jenisAktif;
+          updateCounter();
           statusMsg.className = 'status-msg';
-          statusMsg.textContent = 'Terkirim! Aspirasi kamu sudah masuk ke Formspree.';
+          statusMsg.textContent = `Terima kasih! ${jenisAktif} kamu sudah berhasil terkirim.`;
           statusMsg.style.display = 'block';
         } else {
           statusMsg.className = 'status-msg error';
