@@ -6,18 +6,19 @@
   <title>Rumah Aspirasi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --hijau-gelap: #0f3d1e;
-      --hijau-utama: #1b5e20;
-      --hijau-terang: #2e7d32;
-      --hijau-muda: #e8f5e9;
-      --emas: #d97706;
-      --emas-muda: #fef3c7;
-      --teks: #111827;
-      --teks-redup: #4b5563;
-      --garis: #e5e7eb;
+      --biru-gelap: #0f2942;
+      --biru-loker: #1e4e8c;
+      --biru-utama: #2f6fb3;
+      --biru-muda: #dceeff;
+      --kertas: #f6f1e4;
+      --kuning: #facc15;
+      --kuning-muda: #fef08a;
+      --teks: #0f2942;
+      --teks-redup: #47627c;
+      --garis: #cbd5e1;
       --putih: #ffffff;
     }
 
@@ -30,12 +31,18 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 12% 15%, rgba(46, 125, 50, 0.2), transparent 42%),
-        radial-gradient(circle at 88% 85%, rgba(217, 119, 6, 0.16), transparent 42%),
-        linear-gradient(180deg, #eef6f0 0%, #f8faf9 100%);
+        radial-gradient(circle at 14% 16%, rgba(250, 204, 21, 0.24), transparent 36%),
+        radial-gradient(circle at 86% 82%, rgba(96, 165, 250, 0.28), transparent 42%),
+        repeating-linear-gradient(
+          90deg,
+          #2a629e 0px,
+          #2a629e 68px,
+          #235488 68px,
+          #235488 70px
+        );
       color: var(--teks);
       min-height: 100vh;
-      padding: 24px 14px 48px;
+      padding: 26px 14px 52px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -47,39 +54,51 @@
     }
 
     .card {
-      background: var(--putih);
+      background: var(--kertas);
       border-radius: 28px;
       overflow: hidden;
+      border: 3px solid var(--biru-gelap);
       box-shadow:
-        0 25px 50px -12px rgba(15, 61, 30, 0.16),
-        0 0 0 1px rgba(27, 94, 32, 0.06);
+        10px 10px 0 var(--biru-gelap),
+        0 24px 48px rgba(15, 41, 66, 0.35);
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--hijau-gelap) 0%, var(--hijau-utama) 58%, var(--hijau-terang) 100%);
+      position: relative;
+      background: linear-gradient(135deg, var(--biru-gelap) 0%, var(--biru-loker) 55%, var(--biru-utama) 100%);
       color: var(--putih);
       padding: 36px 26px 32px;
+      border-bottom: 3px solid var(--biru-gelap);
     }
 
     .brand-tag {
+      display: inline-block;
       font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: #fde68a;
-      margin-bottom: 10px;
+      color: var(--biru-gelap);
+      background: var(--kuning);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--biru-gelap);
+      box-shadow: 3px 3px 0 var(--biru-gelap);
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: var(--putih);
+      text-shadow: 3px 3px 0 var(--biru-gelap);
       margin-bottom: 8px;
     }
 
     .hero p {
       font-size: 14px;
-      color: rgba(255, 255, 255, 0.9);
+      color: var(--biru-muda);
       line-height: 1.55;
     }
 
@@ -89,8 +108,8 @@
 
     .step-label {
       font-size: 13px;
-      font-weight: 700;
-      color: var(--teks-redup);
+      font-weight: 800;
+      color: var(--biru-gelap);
       margin-bottom: 12px;
     }
 
@@ -102,46 +121,48 @@
 
     .choice-btn {
       text-align: left;
-      background: #f9fafb;
-      border: 2px solid var(--garis);
+      background: var(--putih);
+      border: 2.5px solid var(--biru-gelap);
       border-radius: 20px;
       padding: 20px 18px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+      box-shadow: 5px 5px 0 var(--biru-gelap);
       font-family: inherit;
     }
 
     .choice-btn:hover {
-      border-color: var(--hijau-terang);
-      background: var(--hijau-muda);
-      transform: translateY(-2px);
+      background: var(--biru-muda);
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--biru-gelap);
     }
 
     .choice-btn.saran-btn:hover {
-      border-color: var(--emas);
-      background: var(--emas-muda);
+      background: var(--kuning-muda);
     }
 
     .choice-badge {
       display: inline-block;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      background: #dcfce7;
-      color: var(--hijau-gelap);
+      background: var(--biru-muda);
+      color: var(--biru-gelap);
+      border: 1.5px solid var(--biru-gelap);
       margin-bottom: 10px;
     }
 
     .saran-btn .choice-badge {
-      background: #fde68a;
-      color: #78350f;
+      background: var(--kuning);
+      color: var(--biru-gelap);
     }
 
     .choice-btn h2 {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--teks);
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--biru-gelap);
       margin-bottom: 6px;
     }
 
@@ -153,10 +174,11 @@
 
     .board {
       display: none;
-      background: #f8faf9;
-      border: 1.5px solid #dbe5de;
+      background: var(--putih);
+      border: 2.5px dashed var(--biru-loker);
       border-radius: 22px;
       padding: 20px;
+      box-shadow: 5px 5px 0 rgba(15, 41, 66, 0.14);
     }
 
     .board.active {
@@ -170,30 +192,32 @@
       gap: 10px;
       padding-bottom: 14px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--garis);
+      border-bottom: 2px solid var(--biru-muda);
       flex-wrap: wrap;
     }
 
     .board-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--hijau-gelap);
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--biru-gelap);
     }
 
     .change-btn {
-      background: var(--putih);
-      border: 1px solid #cbd5e1;
-      color: var(--teks);
+      background: var(--kuning-muda);
+      border: 2px solid var(--biru-gelap);
+      color: var(--biru-gelap);
       font-family: inherit;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 7px 12px;
       border-radius: 10px;
+      box-shadow: 2px 2px 0 var(--biru-gelap);
       cursor: pointer;
     }
 
     .change-btn:hover {
-      background: #f1f5f9;
+      background: var(--kuning);
     }
 
     .form-group {
@@ -203,8 +227,8 @@
     label.field-label {
       display: block;
       font-size: 13px;
-      font-weight: 700;
-      color: var(--teks);
+      font-weight: 800;
+      color: var(--biru-gelap);
       margin-bottom: 7px;
     }
 
@@ -214,8 +238,8 @@
       font-family: inherit;
       font-size: 14px;
       color: var(--teks);
-      background: var(--putih);
-      border: 1.5px solid var(--garis);
+      background: #fbfaf6;
+      border: 2px solid var(--biru-gelap);
       border-radius: 14px;
       padding: 12px 14px;
       outline: none;
@@ -223,8 +247,8 @@
 
     .input-control:focus,
     textarea.input-control:focus {
-      border-color: var(--hijau-terang);
-      box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.12);
+      background: var(--putih);
+      box-shadow: 0 0 0 4px rgba(47, 111, 179, 0.22);
     }
 
     textarea.input-control {
@@ -235,15 +259,22 @@
 
     .submit-btn {
       width: 100%;
-      border: none;
+      border: 2.5px solid var(--biru-gelap);
       border-radius: 15px;
       padding: 14px 18px;
       font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--putih);
-      background: linear-gradient(135deg, var(--hijau-utama) 0%, var(--hijau-terang) 100%);
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--biru-gelap);
+      background: linear-gradient(180deg, var(--kuning-muda) 0%, var(--kuning) 100%);
+      box-shadow: 4px 4px 0 var(--biru-gelap);
       cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .submit-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 6px 6px 0 var(--biru-gelap);
     }
 
     .submit-btn:disabled {
@@ -256,25 +287,28 @@
       margin-top: 16px;
       padding: 16px;
       border-radius: 16px;
-      background: var(--hijau-muda);
-      border: 1px solid #bbf7d0;
-      color: var(--hijau-gelap);
+      background: var(--biru-muda);
+      border: 2px solid var(--biru-gelap);
+      color: var(--biru-gelap);
       font-size: 13.5px;
+      font-weight: 600;
       line-height: 1.5;
     }
 
     .status-msg.error {
-      background: #fef2f2;
-      border-color: #fecaca;
+      background: #fee2e2;
+      border-color: #991b1b;
       color: #991b1b;
     }
 
     .footer {
       text-align: center;
       padding: 16px 20px 22px;
-      border-top: 1px solid #eef2ef;
+      border-top: 2px solid rgba(15, 41, 66, 0.14);
       font-size: 12px;
-      color: #6b7280;
+      font-weight: 700;
+      color: var(--biru-gelap);
+      background: rgba(255, 255, 255, 0.55);
     }
 
     @media (max-width: 540px) {
@@ -282,7 +316,10 @@
         grid-template-columns: 1fr;
       }
       .hero h1 {
-        font-size: 25px;
+        font-size: 28px;
+      }
+      .card {
+        box-shadow: 6px 6px 0 var(--biru-gelap);
       }
     }
   </style>
