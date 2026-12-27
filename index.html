@@ -3,24 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lentera Muhi - SMA Muhammadiyah 1</title>
+  <title>Lentera Muhi - SMA Muhammadiyah 1 Muntilan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --biru-gelap: #0f2942;
-      --biru-loker: #1e4e8c;
-      --biru-utama: #2f6fb3;
-      --biru-muda: #dceeff;
-      --kertas: #f6f1e4;
-      --kuning: #facc15;
-      --kuning-muda: #fef08a;
-      --hijau-soft: #dcfce7;
-      --hijau-gelap: #166534;
-      --teks: #0f2942;
-      --teks-redup: #47627c;
-      --putih: #ffffff;
+      --navy-dark: #0a192f;
+      --navy-mid: #112240;
+      --navy-light: #1e3a5f;
+      --gold: #d4af37;
+      --gold-soft: #f3e5ab;
+      --gold-hover: #b8962e;
+      --surface: #ffffff;
+      --bg-page: #f4f6f9;
+      --border-soft: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --success-text: #166534;
+      --error-bg: #fef2f2;
+      --error-border: #fecaca;
+      --error-text: #991b1b;
     }
 
     * {
@@ -32,18 +37,12 @@
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background:
-        radial-gradient(circle at 14% 16%, rgba(250, 204, 21, 0.24), transparent 36%),
-        radial-gradient(circle at 86% 82%, rgba(96, 165, 250, 0.28), transparent 42%),
-        repeating-linear-gradient(
-          90deg,
-          #2a629e 0px,
-          #2a629e 68px,
-          #235488 68px,
-          #235488 70px
-        );
-      color: var(--teks);
+        radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 90%, rgba(17, 34, 64, 0.08), transparent 45%),
+        var(--bg-page);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 26px 14px 52px;
+      padding: 36px 16px 60px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
@@ -51,37 +50,45 @@
 
     .wrapper {
       width: 100%;
-      max-width: 700px;
+      max-width: 720px;
     }
 
     .card {
-      background: var(--kertas);
-      border-radius: 28px;
+      background: var(--surface);
+      border-radius: 24px;
       overflow: hidden;
-      border: 3px solid var(--biru-gelap);
+      border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow:
-        10px 10px 0 var(--biru-gelap),
-        0 24px 48px rgba(15, 41, 66, 0.35);
-      animation: cardEnter 0.5s ease-out;
+        0 24px 50px -12px rgba(10, 25, 47, 0.14),
+        0 4px 12px rgba(10, 25, 47, 0.04);
+      animation: cardEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(16px); }
+      from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Hero Section with Custom Illustration */
+    /* Hero Section */
     .hero {
       position: relative;
-      background: linear-gradient(145deg, #0d2238 0%, #1c477a 52%, #2963a0 100%);
-      color: var(--putih);
-      padding: 28px 26px 30px;
-      border-bottom: 3px solid var(--biru-gelap);
+      background: linear-gradient(135deg, #0a192f 0%, #132c4c 60%, #1b3b63 100%);
+      color: #ffffff;
+      padding: 36px 34px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 24px;
       overflow: hidden;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.14), transparent 55%);
+      pointer-events: none;
     }
 
     .hero-text {
@@ -91,179 +98,190 @@
     }
 
     .brand-tag {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
       font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.7px;
+      font-weight: 600;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      color: var(--biru-gelap);
-      background: var(--kuning);
-      padding: 5px 12px;
+      color: var(--gold-soft);
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 6px 14px;
       border-radius: 999px;
-      border: 2px solid var(--biru-gelap);
-      box-shadow: 3px 3px 0 var(--biru-gelap);
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      font-size: 36px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 38px;
       font-weight: 700;
-      letter-spacing: 0.2px;
-      color: var(--putih);
-      text-shadow: 3px 3px 0 var(--biru-gelap);
-      margin-bottom: 8px;
-      line-height: 1.1;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      line-height: 1.15;
     }
 
     .hero p {
-      font-size: 13.5px;
-      color: var(--biru-muda);
-      line-height: 1.55;
-      max-width: 340px;
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.65;
+      max-width: 360px;
+      font-weight: 400;
     }
 
     .hero-art {
       position: relative;
       z-index: 2;
-      width: 200px;
-      height: 185px;
+      width: 190px;
+      height: 175px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.32));
     }
 
     .lantern-glow {
-      animation: pulseGlow 2.8s ease-in-out infinite alternate;
+      animation: pulseGlow 3.2s ease-in-out infinite alternate;
     }
 
     .sparkle {
-      animation: twinkle 2.2s ease-in-out infinite alternate;
+      animation: twinkle 2.6s ease-in-out infinite alternate;
     }
 
-    .sparkle.d2 {
-      animation-delay: 0.7s;
-    }
-
-    .sparkle.d3 {
-      animation-delay: 1.3s;
-    }
+    .sparkle.d2 { animation-delay: 0.8s; }
+    .sparkle.d3 { animation-delay: 1.5s; }
 
     @keyframes pulseGlow {
-      from { opacity: 0.65; transform: scale(0.96); transform-origin: center; }
-      to { opacity: 1; transform: scale(1.06); transform-origin: center; }
+      from { opacity: 0.55; transform: scale(0.95); transform-origin: center; }
+      to { opacity: 0.95; transform: scale(1.05); transform-origin: center; }
     }
 
     @keyframes twinkle {
-      from { opacity: 0.3; transform: scale(0.8); transform-origin: center; }
-      to { opacity: 1; transform: scale(1.2); transform-origin: center; }
+      from { opacity: 0.25; transform: scale(0.85); transform-origin: center; }
+      to { opacity: 1; transform: scale(1.15); transform-origin: center; }
     }
 
     /* Main Content */
     .content {
-      padding: 26px 24px 28px;
+      padding: 34px 32px 36px;
     }
 
     .step-label {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--biru-gelap);
-      margin-bottom: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy-dark);
+      margin-bottom: 18px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .step-dot {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
-      background: var(--kuning);
-      border: 2px solid var(--biru-gelap);
+      background: var(--navy-dark);
+      color: var(--gold-soft);
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .choice-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      gap: 18px;
     }
 
     .choice-btn {
       text-align: left;
-      background: var(--putih);
-      border: 2.5px solid var(--biru-gelap);
-      border-radius: 20px;
-      padding: 22px 18px;
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 26px 22px;
       cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
-      box-shadow: 5px 5px 0 var(--biru-gelap);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
       font-family: inherit;
       position: relative;
       overflow: hidden;
     }
 
-    .choice-btn:hover {
-      background: var(--biru-muda);
-      transform: translate(-3px, -3px);
-      box-shadow: 8px 8px 0 var(--biru-gelap);
+    .choice-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--navy-light);
+      opacity: 0;
+      transition: opacity 0.25s ease;
     }
 
-    .choice-btn.saran-btn:hover {
-      background: var(--kuning-muda);
+    .choice-btn.saran-btn::before {
+      background: var(--gold);
+    }
+
+    .choice-btn:hover {
+      border-color: rgba(17, 34, 64, 0.25);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -8px rgba(10, 25, 47, 0.12);
+    }
+
+    .choice-btn:hover::before {
+      opacity: 1;
     }
 
     .choice-btn:active {
-      transform: translate(1px, 1px);
-      box-shadow: 3px 3px 0 var(--biru-gelap);
+      transform: translateY(-1px);
     }
 
     .choice-badge {
       display: inline-block;
       font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: var(--biru-muda);
-      color: var(--biru-gelap);
-      border: 1.5px solid var(--biru-gelap);
-      margin-bottom: 10px;
+      background: #f1f5f9;
+      color: var(--navy-light);
+      margin-bottom: 14px;
     }
 
     .saran-btn .choice-badge {
-      background: var(--kuning);
-      color: var(--biru-gelap);
+      background: rgba(212, 175, 55, 0.14);
+      color: #8c6d1f;
     }
 
     .choice-btn h2 {
-      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 25px;
       font-weight: 700;
-      color: var(--biru-gelap);
-      margin-bottom: 6px;
+      color: var(--navy-dark);
+      margin-bottom: 8px;
     }
 
     .choice-btn p {
-      font-size: 12.5px;
-      color: var(--teks-redup);
-      line-height: 1.5;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
     }
 
     /* Form Board */
     .board {
       display: none;
-      background: var(--putih);
-      border: 2.5px dashed var(--biru-loker);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 5px 5px 0 rgba(15, 41, 66, 0.14);
-      animation: fadeSlide 0.28s ease-out;
+      background: #f8fafc;
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px;
+      animation: fadeSlide 0.32s ease-out;
     }
 
     .board.active {
@@ -279,41 +297,41 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid var(--biru-muda);
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border-soft);
       flex-wrap: wrap;
     }
 
     .board-title {
-      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
-      font-size: 21px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
       font-weight: 700;
-      color: var(--biru-gelap);
+      color: var(--navy-dark);
     }
 
     .change-btn {
-      background: var(--kuning-muda);
-      border: 2px solid var(--biru-gelap);
-      color: var(--biru-gelap);
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      color: var(--text-muted);
       font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
       border-radius: 10px;
-      box-shadow: 2px 2px 0 var(--biru-gelap);
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
+      transition: all 0.2s ease;
     }
 
     .change-btn:hover {
-      background: var(--kuning);
-      transform: translate(-1px, -1px);
+      color: var(--navy-dark);
+      border-color: var(--navy-dark);
+      background: #f1f5f9;
     }
 
     .form-group {
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .label-row {
@@ -321,32 +339,33 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
     label.field-label {
       display: block;
       font-size: 13px;
-      font-weight: 800;
-      color: var(--biru-gelap);
+      font-weight: 600;
+      color: var(--navy-dark);
     }
 
     .anon-btn {
-      background: var(--biru-muda);
-      border: 1.5px solid var(--biru-gelap);
-      color: var(--biru-gelap);
+      background: rgba(17, 34, 64, 0.06);
+      border: 1px solid transparent;
+      color: var(--navy-light);
       font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 12px;
       border-radius: 999px;
       cursor: pointer;
-      transition: background 0.15s ease;
+      transition: all 0.2s ease;
     }
 
     .anon-btn:hover {
-      background: #bfdbfe;
+      background: rgba(212, 175, 55, 0.16);
+      color: #8c6d1f;
     }
 
     .input-control,
@@ -354,53 +373,59 @@
       width: 100%;
       font-family: inherit;
       font-size: 14px;
-      color: var(--teks);
-      background: #fbfaf6;
-      border: 2px solid var(--biru-gelap);
-      border-radius: 14px;
-      padding: 12px 14px;
+      color: var(--text-main);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 13px 15px;
       outline: none;
-      transition: box-shadow 0.15s ease, background 0.15s ease;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-control::placeholder {
+      color: #94a3b8;
     }
 
     .input-control:focus,
     textarea.input-control:focus {
-      background: var(--putih);
-      box-shadow: 0 0 0 4px rgba(47, 111, 179, 0.22);
+      border-color: var(--navy-light);
+      box-shadow: 0 0 0 4px rgba(30, 58, 95, 0.1);
     }
 
     textarea.input-control {
-      min-height: 135px;
+      min-height: 140px;
       resize: vertical;
-      line-height: 1.55;
+      line-height: 1.65;
     }
 
     .char-counter {
       text-align: right;
       font-size: 11.5px;
-      font-weight: 600;
-      color: var(--teks-redup);
-      margin-top: 5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 6px;
     }
 
     .submit-btn {
       width: 100%;
-      border: 2.5px solid var(--biru-gelap);
-      border-radius: 15px;
-      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
+      padding: 15px 20px;
       font-family: inherit;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--biru-gelap);
-      background: linear-gradient(180deg, var(--kuning-muda) 0%, var(--kuning) 100%);
-      box-shadow: 4px 4px 0 var(--biru-gelap);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0a192f 0%, #1e3a5f 100%);
+      box-shadow: 0 6px 16px -4px rgba(10, 25, 47, 0.28);
       cursor: pointer;
-      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      transition: all 0.2s ease;
     }
 
     .submit-btn:hover:not(:disabled) {
-      transform: translate(-1px, -1px);
-      box-shadow: 6px 6px 0 var(--biru-gelap);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px -4px rgba(10, 25, 47, 0.36);
+      background: linear-gradient(135deg, #0f2544 0%, #244775 100%);
     }
 
     .submit-btn:disabled {
@@ -410,55 +435,62 @@
 
     .status-msg {
       display: none;
-      margin-top: 16px;
-      padding: 15px 16px;
-      border-radius: 16px;
-      background: var(--hijau-soft);
-      border: 2px solid var(--hijau-gelap);
-      color: var(--hijau-gelap);
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--success-bg);
+      border: 1px solid var(--success-border);
+      color: var(--success-text);
       font-size: 13.5px;
-      font-weight: 700;
+      font-weight: 500;
       line-height: 1.5;
       animation: fadeSlide 0.25s ease-out;
     }
 
     .status-msg.error {
-      background: #fee2e2;
-      border-color: #991b1b;
-      color: #991b1b;
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
     }
 
     .footer {
       text-align: center;
-      padding: 16px 20px 20px;
-      border-top: 2px solid rgba(15, 41, 66, 0.14);
+      padding: 18px 20px;
+      border-top: 1px solid var(--border-soft);
       font-size: 12px;
-      font-weight: 700;
-      color: var(--biru-gelap);
-      background: rgba(255, 255, 255, 0.58);
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      background: #fafbfc;
     }
 
     @media (max-width: 600px) {
+      body {
+        padding: 16px 12px 40px;
+      }
       .hero {
         flex-direction: column-reverse;
         text-align: center;
-        padding: 24px 20px 26px;
+        padding: 28px 22px 30px;
       }
       .hero p {
         max-width: 100%;
       }
       .hero-art {
-        width: 165px;
-        height: 150px;
+        width: 160px;
+        height: 145px;
+      }
+      .hero h1 {
+        font-size: 31px;
+      }
+      .content {
+        padding: 24px 20px 26px;
       }
       .choice-grid {
         grid-template-columns: 1fr;
       }
-      .hero h1 {
-        font-size: 30px;
-      }
-      .card {
-        box-shadow: 6px 6px 0 var(--biru-gelap);
+      .board {
+        padding: 20px;
       }
     }
   </style>
@@ -470,36 +502,32 @@
         <div class="hero-text">
           <div class="brand-tag">Ikatan Pelajar Muhammadiyah</div>
           <h1>Lentera Muhi</h1>
-          <p>Suaramu adalah cahaya perubahan. Pilih jenis aspirasi yang ingin kamu sampaikan, lalu isi pada papan yang terbuka.</p>
+          <p>Suaramu adalah cahaya perubahan. Pilih jenis aspirasi yang ingin kamu sampaikan, lalu tuliskan pada papan yang tersedia.</p>
         </div>
 
-        <!-- Custom SVG Illustration inspired by the uploaded image -->
+        <!-- Custom SVG Illustration -->
         <div class="hero-art" aria-hidden="true">
           <svg viewBox="0 0 220 200" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
             <defs>
               <radialGradient id="glowBg" cx="50%" cy="48%" r="48%">
-                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.95"/>
-                <stop offset="45%" stop-color="#facc15" stop-opacity="0.4"/>
-                <stop offset="100%" stop-color="#facc15" stop-opacity="0"/>
+                <stop offset="0%" stop-color="#fef08a" stop-opacity="0.9"/>
+                <stop offset="45%" stop-color="#d4af37" stop-opacity="0.32"/>
+                <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
               </radialGradient>
               <linearGradient id="lanternGlass" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#fffbeb"/>
                 <stop offset="60%" stop-color="#fde047"/>
-                <stop offset="100%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#d97706"/>
               </linearGradient>
-              <linearGradient id="handGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fde68a"/>
-                <stop offset="100%" stop-color="#eab308"/>
-              </linearGradient>
-              <path id="topArc" d="M 38 96 A 72 72 0 0 1 182 96"/>
+              <path id="topArc" d="M 28 98 A 82 82 0 0 1 192 98"/>
             </defs>
 
             <!-- Emblem Shield Background -->
-            <circle cx="110" cy="96" r="78" fill="#1e4e8c" fill-opacity="0.45" stroke="#86efac" stroke-width="2" stroke-opacity="0.45"/>
-            <circle cx="110" cy="96" r="64" fill="#0f2942" fill-opacity="0.35" stroke="#fef08a" stroke-width="1.5" stroke-opacity="0.35"/>
+            <circle cx="110" cy="96" r="82" fill="#1e3a5f" fill-opacity="0.45" stroke="#d4af37" stroke-width="1.2" stroke-opacity="0.4"/>
+            <circle cx="110" cy="96" r="64" fill="#0a192f" fill-opacity="0.4" stroke="#f3e5ab" stroke-width="1" stroke-opacity="0.35"/>
 
-            <!-- Curved Text SMA MUHAMMADIYAH 1 -->
-            <text fill="#fef08a" font-family="'Plus Jakarta Sans', sans-serif" font-size="11.5" font-weight="800" letter-spacing="1.6" opacity="0.92">
+            <!-- Curved Text SMA MUHAMMADIYAH 1 MUNTILAN -->
+            <text fill="#f3e5ab" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.6" font-weight="600" letter-spacing="1.2" opacity="0.92">
               <textPath href="#topArc" startOffset="50%" text-anchor="middle">SMA MUHAMMADIYAH 1 MUNTILAN</textPath>
             </text>
 
@@ -507,20 +535,20 @@
             <circle class="lantern-glow" cx="110" cy="96" r="56" fill="url(#glowBg)"/>
 
             <!-- Small House Silhouette -->
-            <rect x="74" y="54" width="12" height="22" rx="2" fill="#93c5fd" stroke="#0f2942" stroke-width="2"/>
-            <polygon points="110,48 64,84 156,84" fill="#334155" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/>
-            <rect x="72" y="84" width="76" height="52" fill="#e2e8f0" stroke="#0f2942" stroke-width="2.2"/>
+            <rect x="74" y="54" width="12" height="22" rx="2" fill="#93c5fd" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="110,48 64,84 156,84" fill="#334155" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+            <rect x="72" y="84" width="76" height="52" fill="#e2e8f0" stroke="#0f172a" stroke-width="1.8"/>
 
             <!-- Lantern inside the House -->
-            <circle cx="110" cy="70" r="4" fill="none" stroke="#0f2942" stroke-width="2"/>
-            <path d="M90 86 L130 86 L124 76 L96 76 Z" fill="#64748b" stroke="#0f2942" stroke-width="2"/>
-            <polygon points="94,86 126,86 121,124 99,124" fill="url(#lanternGlass)" stroke="#0f2942" stroke-width="2.2"/>
-            <line x1="104" y1="86" x2="105" y2="124" stroke="#0f2942" stroke-width="1.5" opacity="0.6"/>
-            <line x1="116" y1="86" x2="115" y2="124" stroke="#0f2942" stroke-width="1.5" opacity="0.6"/>
-            <rect x="94" y="124" width="32" height="7" rx="2" fill="#475569" stroke="#0f2942" stroke-width="2"/>
+            <circle cx="110" cy="70" r="4" fill="none" stroke="#0f172a" stroke-width="1.8"/>
+            <path d="M90 86 L130 86 L124 76 L96 76 Z" fill="#64748b" stroke="#0f172a" stroke-width="1.8"/>
+            <polygon points="94,86 126,86 121,124 99,124" fill="url(#lanternGlass)" stroke="#0f172a" stroke-width="1.8"/>
+            <line x1="104" y1="86" x2="105" y2="124" stroke="#0f172a" stroke-width="1.3" opacity="0.5"/>
+            <line x1="116" y1="86" x2="115" y2="124" stroke="#0f172a" stroke-width="1.3" opacity="0.5"/>
+            <rect x="94" y="124" width="32" height="7" rx="2" fill="#475569" stroke="#0f172a" stroke-width="1.8"/>
 
             <!-- Green Leaves -->
-            <g fill="#84cc16" stroke="#14532d" stroke-width="1.2">
+            <g fill="#65a30d" stroke="#14532d" stroke-width="1">
               <ellipse cx="72" cy="130" rx="10" ry="5" transform="rotate(-35 72 130)"/>
               <ellipse cx="84" cy="134" rx="9" ry="4.5" transform="rotate(-15 84 134)"/>
               <ellipse cx="64" cy="120" rx="8" ry="4" transform="rotate(-60 64 120)"/>
@@ -530,14 +558,14 @@
             </g>
 
             <!-- Golden Sparkles -->
-            <path class="sparkle" d="M58 84 L60 90 L66 92 L60 94 L58 100 L56 94 L50 92 L56 90 Z" fill="#fef08a"/>
-            <path class="sparkle d2" d="M164 78 L166 84 L172 86 L166 88 L164 94 L162 88 L156 86 L162 84 Z" fill="#fef08a"/>
-            <path class="sparkle d3" d="M46 134 L47.5 138 L51.5 139.5 L47.5 141 L46 145 L44.5 141 L40.5 139.5 L44.5 138 Z" fill="#fde047"/>
+            <path class="sparkle" d="M58 84 L60 90 L66 92 L60 94 L58 100 L56 94 L50 92 L56 90 Z" fill="#f3e5ab"/>
+            <path class="sparkle d2" d="M164 78 L166 84 L172 86 L166 88 L164 94 L162 88 L156 86 L162 84 Z" fill="#f3e5ab"/>
+            <path class="sparkle d3" d="M46 134 L47.5 138 L51.5 139.5 L47.5 141 L46 145 L44.5 141 L40.5 139.5 L44.5 138 Z" fill="#d4af37"/>
 
             <!-- Supporting Hand & Sleeve -->
-            <path d="M24 124 C42 128, 60 134, 82 136 L142 136 C158 136, 174 142, 188 154 L178 184 L112 172 C82 168, 56 154, 30 136 Z" fill="#fcd34d" stroke="#0f2942" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M68 142 C82 146, 102 146, 118 142" fill="none" stroke="#92400e" stroke-width="1.5" opacity="0.5"/>
-            <polygon points="168,144 218,162 218,200 152,200" fill="#450a0a" stroke="#0f2942" stroke-width="2.2"/>
+            <path d="M24 124 C42 128, 60 134, 82 136 L142 136 C158 136, 174 142, 188 154 L178 184 L112 172 C82 168, 56 154, 30 136 Z" fill="#f6d57a" stroke="#0f172a" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M68 142 C82 146, 102 146, 118 142" fill="none" stroke="#92400e" stroke-width="1.2" opacity="0.45"/>
+            <polygon points="168,144 218,162 218,200 152,200" fill="#450a0a" stroke="#0f172a" stroke-width="1.8"/>
           </svg>
         </div>
       </div>
